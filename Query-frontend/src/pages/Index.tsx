@@ -6,6 +6,8 @@ import {
   BarChart3,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Database,
   Download,
   FileSpreadsheet,
@@ -35,6 +37,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import creatorPhoto from '@/assets/my own.png';
+import rajPhoto from '@/assets/raj.png';
 import logo from '@/assets/query-genie-logo.png';
 
 const databaseSources = [
@@ -130,16 +133,24 @@ const sourceCards = [
   },
 ];
 
-const creatorProfile = {
-  headline: 'Meet the creator behind Query Genie',
-  photo: creatorPhoto,
-  aboutHeadline: 'Vaibhav Burad',
-  aboutText:
-    'AI & Backend Developer | DevOps & Cloud Engineer | GenAI & Agentic AI Builder ',
-  aboutText2:
-    'Passionate AI & Backend Developer with experience in GenAI, cloud technologies, and scalable application development. Creator of Query Genie, an AI-powered database assistant focused on simplifying data interaction using natural language. Skilled in AI, Backend, DevOps, GenAI, Agentic AI.',
-
-};
+const creatorProfiles = [
+  {
+    photo: creatorPhoto,
+    name: 'Vaibhav Burad',
+    headline: 'AI & Backend Developer | DevOps & Cloud Engineer | GenAI & Agentic AI Builder',
+    bio: 'Passionate AI & Backend Developer with experience in GenAI, cloud technologies, and scalable application development. Creator of Query Genie, an AI-powered database assistant focused on simplifying data interaction using natural language. Skilled in AI, Backend, DevOps, GenAI, Agentic AI.',
+    linkedin: 'https://www.linkedin.com/in/vaibhav-burad-278414243/',
+    github: 'https://github.com/vaibhavburad15/Query-Genie',
+  },
+  {
+    photo: rajPhoto,
+    name: 'Raj',
+    headline: 'Developer | AI & Technology Enthusiast',
+    bio: 'A developer passionate about building useful, thoughtfully designed software. Contributing to Query Genie and interested in AI, modern application development, and making technology easier to use.',
+    linkedin: 'https://www.linkedin.com/in/your-linkedin-profile/',
+    github: 'https://github.com/your-github-username',
+  },
+];
 
 const dbColor = new Map(databaseSources.map((source) => [source.name, source.color]));
 const desktopAppInstallerName = 'Query-Genie-Setup-1.0.0.exe';
@@ -174,7 +185,13 @@ const Index = () => {
   const sourceMarquee = [...databaseSources, ...databaseSources];
 
   const goToAuth = () => navigate('/auth');
+  const [creatorIndex, setCreatorIndex] = useState(0);
   const [profileImageError, setProfileImageError] = useState(false);
+  const creatorProfile = creatorProfiles[creatorIndex];
+  const changeCreator = (direction: number) => {
+    setProfileImageError(false);
+    setCreatorIndex((current) => (current + direction + creatorProfiles.length) % creatorProfiles.length);
+  };
   const downloadDesktopApp = () => {
     const link = document.createElement('a');
     link.href = desktopAppDownloadUrl;
@@ -788,7 +805,7 @@ const Index = () => {
           <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
             <div className="mx-auto mb-14 max-w-2xl text-center">
               <h2 className="landing-grad-text text-4xl font-extrabold tracking-tight sm:text-5xl">
-                {creatorProfile.headline}
+                Meet the creators behind Query Genie
               </h2>
             </div>
 
@@ -798,6 +815,7 @@ const Index = () => {
                   {!profileImageError ? (
                     <img
                       src={creatorProfile.photo}
+                      alt={creatorProfile.name}
                       className="h-full w-full object-cover object-[center_22%]"
                       onError={() => setProfileImageError(true)}
                     />
@@ -807,13 +825,9 @@ const Index = () => {
                         <UserRound className="h-10 w-10 text-white" />
                       </div>
                       <div>
-                        <p className="text-base font-semibold text-[var(--landing-ink)]">Add your photo</p>
+                        <p className="text-base font-semibold text-[var(--landing-ink)]">Photo unavailable</p>
                         <p className="mt-1 text-sm text-[var(--landing-muted)]">
-                          Replace
-                          {' '}
-                          <span className="font-mono">creatorProfile.photo</span>
-                          {' '}
-                          with your image path.
+                          Add a profile photo for {creatorProfile.name}.
                         </p>
                       </div>
                     </div>
@@ -824,19 +838,19 @@ const Index = () => {
               <div className="lg:col-span-7">
                 <div className="landing-card p-7 sm:p-9">
                   <h3 className="text-3xl font-bold tracking-tight text-[var(--landing-ink)] sm:text-4xl">
-                    {creatorProfile.aboutHeadline}
+                    {creatorProfile.name}
                   </h3>
                   <p className="mt-5 text-base leading-7 text-[var(--landing-soft)]">
-                    {creatorProfile.aboutText}
+                    {creatorProfile.headline}
                   </p>
                   <p className="mt-4 text-base leading-7 text-[var(--landing-muted)]">
-                    {creatorProfile.aboutText2}
+                    {creatorProfile.bio}
                   </p>
 
                   <div className="mt-6 flex gap-3">
                     <Button
                       variant="outline"
-                      onClick={() => window.open('https://www.linkedin.com/in/vaibhav-burad-278414243/', '_blank')}
+                      onClick={() => window.open(creatorProfile.linkedin, '_blank', 'noopener,noreferrer')}
                       className="landing-btn-ghost h-10 rounded-xl px-4"
                     >
                       <Linkedin className="mr-2 h-4 w-4" />
@@ -844,7 +858,7 @@ const Index = () => {
                     </Button>
                     <Button
                       variant="outline"
-                      onClick={() => window.open('https://github.com/vaibhavburad15/Query-Genie', '_blank')}
+                      onClick={() => window.open(creatorProfile.github, '_blank', 'noopener,noreferrer')}
                       className="landing-btn-ghost h-10 rounded-xl px-4"
                     >
                       <Github className="mr-2 h-4 w-4" />
@@ -853,6 +867,30 @@ const Index = () => {
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div className="mt-8 flex items-center justify-center gap-4" aria-label="Creator slideshow controls">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => changeCreator(-1)}
+                aria-label="Show previous creator"
+                className="landing-btn-ghost h-11 w-11 rounded-full p-0"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+              <span className="min-w-16 text-center font-mono text-sm text-[var(--landing-muted)]" aria-live="polite">
+                {String(creatorIndex + 1).padStart(2, '0')} / {String(creatorProfiles.length).padStart(2, '0')}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => changeCreator(1)}
+                aria-label="Show next creator"
+                className="landing-btn-ghost h-11 w-11 rounded-full p-0"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </Button>
             </div>
           </div>
         </section>
