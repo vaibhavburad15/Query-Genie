@@ -144,11 +144,11 @@ const creatorProfiles = [
   },
   {
     photo: rajPhoto,
-    name: 'Raj',
+    name: 'Raj Yadav',
     headline: 'Developer | AI & Technology Enthusiast',
     bio: 'A developer passionate about building useful, thoughtfully designed software. Contributing to Query Genie and interested in AI, modern application development, and making technology easier to use.',
-    linkedin: 'https://www.linkedin.com/in/your-linkedin-profile/',
-    github: 'https://github.com/your-github-username',
+    linkedin: 'https://www.linkedin.com/in/raj-yadav-706b60397/',
+    github: 'https://github.com/yraj-17',
   },
 ];
 
