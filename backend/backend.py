@@ -2768,7 +2768,7 @@ def call_groq(prompt: str) -> str:
 
     llm = ChatGroq(
         api_key=SecretStr(str(GROQ_API_KEY)),
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         temperature=0,
         max_tokens=GROQ_MAX_TOKENS_OUT,
         stop_sequences=None,

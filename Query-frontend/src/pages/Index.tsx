@@ -38,6 +38,7 @@ import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import creatorPhoto from '@/assets/my own.png';
 import rajPhoto from '@/assets/raj.png';
+import gauravPhoto from '@/assets/gaurav.png';
 import logo from '@/assets/query-genie-logo.png';
 
 const databaseSources = [
@@ -149,6 +150,14 @@ const creatorProfiles = [
     bio: 'A developer passionate about building useful, thoughtfully designed software. Contributing to Query Genie and interested in AI, modern application development, and making technology easier to use.',
     linkedin: 'https://www.linkedin.com/in/raj-yadav-706b60397/',
     github: 'https://github.com/yraj-17',
+  },
+  {
+    photo: gauravPhoto,
+    name: 'Gaurav Vishwakarma',
+    headline: 'Backend & DevOps Developer | AI & Full Stack Enthusiast',
+    bio: 'IT engineering student with hands-on experience in backend development, cloud deployment, and AI-powered applications. Contributor to Query Genie, an AI-powered database assistant, focusing on FastAPI backend, database integration, AWS deployment, and CI/CD automation.',
+    linkedin: 'https://www.linkedin.com/in/gaurav-vishwakarma-969851312',
+    github: 'https://github.com/9321-GV',
   },
 ];
 
